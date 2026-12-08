@@ -1,47 +1,67 @@
-# Headquarter
+# Welcome to React Router!
 
-Personal work OS — tasks, projects, notes. Built for [Rue](https://www.rue.xyz).
+A modern, production-ready template for building full-stack React applications using React Router on Cloudflare Workers.
 
-## Stack
+## Features
 
-- **React Router 8** — full-stack framework
-- **Cloudflare Workers** — hosting & edge runtime
-- **Base UI** (via shadcn/ui) — accessible components
-- **Tailwind CSS 4** — styling
-- **D1 / R2** — planned for data layer (next phase)
+- Server-side rendering
+- Hot Module Replacement (HMR)
+- Asset bundling and optimization
+- Data loading and mutations
+- TypeScript by default
+- Tailwind CSS for styling
+- [React Router docs](https://reactrouter.com/)
 
-## Theme
+## Getting Started
 
-Dark UI aligned with [rue.xyz](https://www.rue.xyz): `#141414` background, `#ffffff` text, `#a3a3a3` muted, `#2f333d` borders.
-
-## Development
+### Installation
 
 ```bash
 npm install
+```
+
+### Development
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+Your application will be available at [http://localhost:5173](http://localhost:5173).
 
-## Deploy
+## Previewing the Production Build
 
-Connect this repo to **Cloudflare Workers Builds** (GitHub → Cloudflare):
+```bash
+npm run preview
+```
+
+## Building for Production
+
+```bash
+npm run build
+```
+
+## Deployment
 
 ```bash
 npm run deploy
 ```
 
-## Structure
+To deploy a preview URL:
 
-```
-app/
-├── components/     # UI + layout
-├── lib/            # Data & utilities
-└── routes/         # Pages (dashboard, tasks, projects, notes)
-workers/
-└── app.ts          # Cloudflare Worker entry
+```sh
+npx wrangler versions upload
 ```
 
-## License
+Then promote a version to production:
 
-Private — Rue S.r.l.
+```sh
+npx wrangler versions deploy
+```
+
+## Styling
+
+This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience.
+
+---
+
+Built with React Router on Cloudflare Workers.
