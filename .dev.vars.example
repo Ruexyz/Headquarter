@@ -1,0 +1,11 @@
+# Copia in .dev.vars (gitignored) per lo sviluppo locale.
+#
+# Google Cloud Console → APIs & Services → Credentials → OAuth 2.0 Client ID
+# Authorized redirect URI: http://localhost:5173/auth/callback
+
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+SESSION_SECRET=replace-with-a-long-random-string
+
+# Solo locale: abilita /auth/dev per entrare come owner seed senza Google
+AUTH_DEV_LOGIN=1

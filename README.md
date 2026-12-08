@@ -1,47 +1,48 @@
 # Headquarter
 
-Personal work OS — tasks, projects, notes. Built for [Rue](https://www.rue.xyz).
+Personal work OS su **React Router 8** + **Cloudflare Workers**, con Google login e ruoli `owner` / `admin`.
 
-## Stack
+## Auth
 
-- **React Router 8** — full-stack framework
-- **Cloudflare Workers** — hosting & edge runtime
-- **Base UI** (via shadcn/ui) — accessible components
-- **Tailwind CSS 4** — styling
-- **D1 / R2** — planned for data layer (next phase)
+- Login solo con **Google OAuth**
+- Accesso consentito soltanto agli utenti in D1
+- Seed owner: `matteoriffeser@gmail.com`
+- Solo gli **owner** possono invitare/rimuovere altri owner o admin
 
-## Theme
+## Palette
 
-Dark UI aligned with [rue.xyz](https://www.rue.xyz): `#141414` background, `#ffffff` text, `#a3a3a3` muted, `#2f333d` borders.
+UI allineata a **Claude.ai**: Ivory `#FAF9F5`, Ink `#141413`, Clay `#D97757`.
 
-## Development
+## Setup
 
 ```bash
 npm install
+cp .dev.vars.example .dev.vars
+# Compila GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET
+npx wrangler d1 migrations apply headquarter --local
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+Apri [http://localhost:5173](http://localhost:5173).
+
+Redirect OAuth locale: `http://localhost:5173/auth/callback`
+
+In locale, con `AUTH_DEV_LOGIN=1`, è disponibile `/auth/dev` per entrare come owner seed senza Google.
 
 ## Deploy
 
-Connect this repo to **Cloudflare Workers Builds** (GitHub → Cloudflare):
+1. Crea un D1 reale e aggiorna `database_id` in `wrangler.json`
+2. Applica migration: `npx wrangler d1 migrations apply headquarter --remote`
+3. Imposta i secret: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`
+4. `npm run deploy`
 
-```bash
-npm run deploy
-```
-
-## Structure
+## Struttura
 
 ```
 app/
-├── components/     # UI + layout
-├── lib/            # Data & utilities
-└── routes/         # Pages (dashboard, tasks, projects, notes)
+├── lib/            # auth, sessioni, utenti, ruoli
+├── routes/         # home, login, admin, OAuth callbacks
+migrations/         # schema D1 + seed owner
 workers/
-└── app.ts          # Cloudflare Worker entry
+└── app.ts          # entry Cloudflare Worker
 ```
-
-## License
-
-Private — Rue S.r.l.

@@ -1,10 +1,15 @@
-import { type RouteConfig, index, layout, route } from "@react-router/dev/routes";
+import {
+	type RouteConfig,
+	index,
+	route,
+} from "@react-router/dev/routes";
 
 export default [
-	layout("routes/app-layout.tsx", [
-		index("routes/dashboard.tsx"),
-		route("tasks", "routes/tasks.tsx"),
-		route("projects", "routes/projects.tsx"),
-		route("notes", "routes/notes.tsx"),
-	]),
+	index("routes/home.tsx"),
+	route("login", "routes/login.tsx"),
+	route("admin", "routes/admin.tsx"),
+	route("auth/google", "routes/auth.google.ts"),
+	route("auth/callback", "routes/auth.callback.ts"),
+	route("auth/logout", "routes/auth.logout.ts"),
+	route("auth/dev", "routes/auth.dev.ts"),
 ] satisfies RouteConfig;
