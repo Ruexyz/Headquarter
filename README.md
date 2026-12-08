@@ -1,67 +1,48 @@
-# Welcome to React Router!
+# Headquarter
 
-A modern, production-ready template for building full-stack React applications using React Router on Cloudflare Workers.
+Personal work OS su **React Router 8** + **Cloudflare Workers**, con Google login e ruoli `owner` / `admin`.
 
-## Features
+## Auth
 
-- Server-side rendering
-- Hot Module Replacement (HMR)
-- Asset bundling and optimization
-- Data loading and mutations
-- TypeScript by default
-- Tailwind CSS for styling
-- [React Router docs](https://reactrouter.com/)
+- Login solo con **Google OAuth**
+- Accesso consentito soltanto agli utenti in D1
+- Seed owner: `matteoriffeser@gmail.com`
+- Solo gli **owner** possono invitare/rimuovere altri owner o admin
 
-## Getting Started
+## Palette
 
-### Installation
+UI allineata a **Claude.ai**: Ivory `#FAF9F5`, Ink `#141413`, Clay `#D97757`.
+
+## Setup
 
 ```bash
 npm install
-```
-
-### Development
-
-```bash
+cp .dev.vars.example .dev.vars
+# Compila GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET
+npx wrangler d1 migrations apply headquarter --local
 npm run dev
 ```
 
-Your application will be available at [http://localhost:5173](http://localhost:5173).
+Apri [http://localhost:5173](http://localhost:5173).
 
-## Previewing the Production Build
+Redirect OAuth locale: `http://localhost:5173/auth/callback`
 
-```bash
-npm run preview
+In locale, con `AUTH_DEV_LOGIN=1`, è disponibile `/auth/dev` per entrare come owner seed senza Google.
+
+## Deploy
+
+1. Crea un D1 reale e aggiorna `database_id` in `wrangler.json`
+2. Applica migration: `npx wrangler d1 migrations apply headquarter --remote`
+3. Imposta i secret: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`
+4. `npm run deploy`
+
+## Struttura
+
 ```
-
-## Building for Production
-
-```bash
-npm run build
+app/
+├── lib/            # auth, sessioni, utenti, ruoli
+├── routes/         # home, login, admin, OAuth callbacks
+migrations/         # schema D1 + seed owner
+workers/
+└── app.ts          # entry Cloudflare Worker
 ```
-
-## Deployment
-
-```bash
-npm run deploy
-```
-
-To deploy a preview URL:
-
-```sh
-npx wrangler versions upload
-```
-
-Then promote a version to production:
-
-```sh
-npx wrangler versions deploy
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience.
-
----
-
-Built with React Router on Cloudflare Workers.
